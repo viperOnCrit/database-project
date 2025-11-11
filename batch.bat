@@ -1,0 +1,1 @@
+scp index.php jak0109@mallard.auburn.edu:~/public_html/
