@@ -1,8 +1,18 @@
 <?php
-echo "Hello, World";
 $mysqli = new mysqli("db:3306", "jak0109", "secret", "jak0109db");
-$result = $mysqli->query("SELECT * FROM Customers");
 
+
+?>
+
+<textarea id="inputCommands" name="inputCommands" style="width:600px; height:600px; vertical-align:top; box-sizing:border-box; resize:vertical, horizontal;"></textarea>
+<br>
+<input type="submit" value="Submit">
+<br>
+<label for="error log">error log </label>
+
+<?php 
+
+$result = $mysqli->query("SELECT * FROM Customers"); # change this to use the text area and be updated when the submit button is used
 ?>
 <table>
 	<tr>
@@ -22,8 +32,6 @@ $result = $mysqli->query("SELECT * FROM Customers");
 	}
 	?>
 </table>
-<img src="HNI_0056.JPG"/>
-<img src="thisisrg.png" width="69" height="80"/>
 
 <?php
 $mysqli->close();
