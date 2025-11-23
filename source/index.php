@@ -8,6 +8,11 @@ if ($mysqli->connect_errno) {
 $commands = isset($_POST['inputCommands']) ? trim($_POST['inputCommands']) : '';
 ?>
 
+<header style="background:#f8f9fa;padding:12px 16px;border-bottom:1px solid #ddd;margin-bottom:12px;">
+	<h1 style="margin:0;font-size:20px;">Joey Katz's Database Project</h1>
+	<div style="color:#666;font-size:13px;">Execute SQL from the textarea below.</div>
+</header>
+
 <form method="post">
 Commands: <textarea id="inputCommands" name="inputCommands" style="width:600px; height:600px; vertical-align:top; box-sizing:border-box; resize:vertical, horizontal;"><?php echo htmlspecialchars($commands); ?></textarea>
 <br>
@@ -26,6 +31,8 @@ if ($commands !== '') {
 			do {
 				$result = $mysqli->store_result();
 				if ($result instanceof mysqli_result) {
+					$num_rows = $result->num_rows;
+					echo "<div>Rows returned: " . $num_rows . "</div>\n";
 					echo "<table border=1 cellpadding=4 cellspacing=0 style='border-collapse:collapse;margin-bottom:12px;'>\n";
 					// header
 					echo "<tr>";
@@ -42,6 +49,7 @@ if ($commands !== '') {
 						echo "</tr>\n";
 					}
 					echo "</table>\n";
+
 					$result->free();
 				} else {
 					// Non-select statement (INSERT/UPDATE/DELETE)
